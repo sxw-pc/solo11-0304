@@ -1,0 +1,85 @@
+[
+  {
+    "id": "open",
+    "op": "outbox.open",
+    "args": {
+      "source": "bills"
+    }
+  },
+  {
+    "id": "begin-birth",
+    "op": "outbox.begin",
+    "args": {
+      "source": "bills",
+      "tx": "birth",
+      "base": 0,
+      "expected": 3
+    }
+  },
+  {
+    "id": "part-birth-3",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "bills",
+      "tx": "birth",
+      "ordinal": 3,
+      "table": "lines",
+      "key": "ln",
+      "before": null,
+      "after": {
+        "order": "ord",
+        "quantity": 3,
+        "unit_cents": 100,
+        "discount_cents": 30
+      }
+    }
+  },
+  {
+    "id": "part-birth-2",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "bills",
+      "tx": "birth",
+      "ordinal": 2,
+      "table": "orders",
+      "key": "ord",
+      "before": null,
+      "after": {
+        "account": "ac",
+        "currency": "EUR",
+        "state": "open"
+      }
+    }
+  },
+  {
+    "id": "early-commit",
+    "op": "outbox.commit",
+    "args": {
+      "source": "bills",
+      "tx": "birth"
+    }
+  },
+  {
+    "id": "part-birth-1",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "bills",
+      "tx": "birth",
+      "ordinal": 1,
+      "table": "accounts",
+      "key": "ac",
+      "before": null,
+      "after": {
+        "region": "north"
+      }
+    }
+  },
+  {
+    "id": "commit-birth",
+    "op": "outbox.commit",
+    "args": {
+      "source": "bills",
+      "tx": "birth"
+    }
+  }
+]

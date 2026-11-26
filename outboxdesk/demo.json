@@ -1,0 +1,351 @@
+[
+  {
+    "id": "open",
+    "op": "outbox.open",
+    "args": {
+      "source": "bills"
+    }
+  },
+  {
+    "id": "begin-birth",
+    "op": "outbox.begin",
+    "args": {
+      "source": "bills",
+      "tx": "birth",
+      "base": 0,
+      "expected": 3
+    }
+  },
+  {
+    "id": "part-birth-3",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "bills",
+      "tx": "birth",
+      "ordinal": 3,
+      "table": "lines",
+      "key": "ln",
+      "before": null,
+      "after": {
+        "order": "ord",
+        "quantity": 3,
+        "unit_cents": 100,
+        "discount_cents": 30
+      }
+    }
+  },
+  {
+    "id": "part-birth-2",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "bills",
+      "tx": "birth",
+      "ordinal": 2,
+      "table": "orders",
+      "key": "ord",
+      "before": null,
+      "after": {
+        "account": "ac",
+        "currency": "EUR",
+        "state": "open"
+      }
+    }
+  },
+  {
+    "id": "early-commit",
+    "op": "outbox.commit",
+    "args": {
+      "source": "bills",
+      "tx": "birth"
+    }
+  },
+  {
+    "id": "part-birth-1",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "bills",
+      "tx": "birth",
+      "ordinal": 1,
+      "table": "accounts",
+      "key": "ac",
+      "before": null,
+      "after": {
+        "region": "north"
+      }
+    }
+  },
+  {
+    "id": "commit-birth",
+    "op": "outbox.commit",
+    "args": {
+      "source": "bills",
+      "tx": "birth"
+    }
+  },
+  {
+    "id": "gross-open",
+    "op": "projection.open",
+    "args": {
+      "branch": "gross",
+      "source": "bills",
+      "version": "gross-v1"
+    }
+  },
+  {
+    "id": "gross-first",
+    "op": "projection.advance",
+    "args": {
+      "branch": "gross",
+      "epoch": 1,
+      "through": 1
+    }
+  },
+  {
+    "id": "gross-snapshot",
+    "op": "projection.seal",
+    "args": {
+      "branch": "gross",
+      "epoch": 1,
+      "snapshot": "birth-image"
+    }
+  },
+  {
+    "id": "net-fork",
+    "op": "projection.fork",
+    "args": {
+      "snapshot": "birth-image",
+      "branch": "net",
+      "version": "net-v2"
+    }
+  },
+  {
+    "id": "begin-post",
+    "op": "outbox.begin",
+    "args": {
+      "source": "bills",
+      "tx": "post",
+      "base": 1,
+      "expected": 2
+    }
+  },
+  {
+    "id": "part-post-2",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "bills",
+      "tx": "post",
+      "ordinal": 2,
+      "table": "orders",
+      "key": "ord",
+      "before": {
+        "account": "ac",
+        "currency": "EUR",
+        "state": "open"
+      },
+      "after": {
+        "account": "ac",
+        "currency": "EUR",
+        "state": "posted"
+      }
+    }
+  },
+  {
+    "id": "part-post-1",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "bills",
+      "tx": "post",
+      "ordinal": 1,
+      "table": "accounts",
+      "key": "ac",
+      "before": {
+        "region": "north"
+      },
+      "after": {
+        "region": "west"
+      }
+    }
+  },
+  {
+    "id": "commit-post",
+    "op": "outbox.commit",
+    "args": {
+      "source": "bills",
+      "tx": "post"
+    }
+  },
+  {
+    "id": "gross-second",
+    "op": "projection.advance",
+    "args": {
+      "branch": "gross",
+      "epoch": 1,
+      "through": 2
+    }
+  },
+  {
+    "id": "gross-proof",
+    "op": "handoff.verify",
+    "args": {
+      "proof": "gross2",
+      "branch": "gross"
+    }
+  },
+  {
+    "id": "subscribe",
+    "op": "handoff.subscribe",
+    "args": {
+      "subscriber": "finance",
+      "branch": "gross",
+      "proof": "gross2",
+      "supports": [
+        "gross-v1",
+        "net-v2"
+      ],
+      "allow_rebase": true
+    }
+  },
+  {
+    "id": "gross-delivery",
+    "op": "handoff.deliver",
+    "args": {
+      "subscriber": "finance",
+      "generation": 1,
+      "through": 2,
+      "proof": "gross2"
+    }
+  },
+  {
+    "id": "net-proof-old",
+    "op": "handoff.verify",
+    "args": {
+      "proof": "net1",
+      "branch": "net"
+    }
+  },
+  {
+    "id": "net-snapshot",
+    "op": "projection.seal",
+    "args": {
+      "branch": "net",
+      "epoch": 1,
+      "snapshot": "net-first"
+    }
+  },
+  {
+    "id": "keep",
+    "op": "handoff.grant",
+    "args": {
+      "grant": "keep",
+      "subscriber": "finance",
+      "kind": "preserve-cursor",
+      "authority": "delivery_owner",
+      "expires": 10
+    }
+  },
+  {
+    "id": "replace",
+    "op": "handoff.grant",
+    "args": {
+      "grant": "replace",
+      "subscriber": "finance",
+      "kind": "replace-view",
+      "authority": "reconciliation_owner",
+      "expires": 10
+    }
+  },
+  {
+    "id": "strict-switch",
+    "op": "handoff.switch",
+    "args": {
+      "switch": "strict-switch",
+      "subscriber": "finance",
+      "generation": 1,
+      "cursor": 2,
+      "target": "net",
+      "proof": "net1",
+      "grant": "keep",
+      "now": 3
+    }
+  },
+  {
+    "id": "replacement",
+    "op": "handoff.switch",
+    "args": {
+      "switch": "replacement",
+      "subscriber": "finance",
+      "generation": 1,
+      "cursor": 2,
+      "target": "net",
+      "proof": "net1",
+      "grant": "replace",
+      "now": 3
+    }
+  },
+  {
+    "id": "stale-delivery",
+    "op": "handoff.deliver",
+    "args": {
+      "subscriber": "finance",
+      "generation": 1,
+      "through": 2,
+      "proof": "gross2"
+    }
+  },
+  {
+    "id": "reset-delivery",
+    "op": "handoff.deliver",
+    "args": {
+      "subscriber": "finance",
+      "generation": 2,
+      "through": 1,
+      "proof": "net1"
+    }
+  },
+  {
+    "id": "net-second",
+    "op": "projection.advance",
+    "args": {
+      "branch": "net",
+      "epoch": 1,
+      "through": 2
+    }
+  },
+  {
+    "id": "stale-proof",
+    "op": "handoff.deliver",
+    "args": {
+      "subscriber": "finance",
+      "generation": 2,
+      "through": 2,
+      "proof": "net1"
+    }
+  },
+  {
+    "id": "net-proof-new",
+    "op": "handoff.verify",
+    "args": {
+      "proof": "net2",
+      "branch": "net"
+    }
+  },
+  {
+    "id": "net-delivery",
+    "op": "handoff.deliver",
+    "args": {
+      "subscriber": "finance",
+      "generation": 2,
+      "through": 2,
+      "proof": "net2"
+    }
+  },
+  {
+    "id": "net-block-rewind",
+    "op": "projection.rewind",
+    "args": {
+      "branch": "net",
+      "epoch": 1,
+      "snapshot": "net-first"
+    }
+  }
+]

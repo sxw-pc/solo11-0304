@@ -1,0 +1,94 @@
+[
+  {
+    "id": "gross-open",
+    "op": "projection.open",
+    "args": {
+      "branch": "gross",
+      "source": "bills",
+      "version": "gross-v1"
+    }
+  },
+  {
+    "id": "gross-first",
+    "op": "projection.advance",
+    "args": {
+      "branch": "gross",
+      "epoch": 1,
+      "through": 1
+    }
+  },
+  {
+    "id": "gross-snapshot",
+    "op": "projection.seal",
+    "args": {
+      "branch": "gross",
+      "epoch": 1,
+      "snapshot": "birth-image"
+    }
+  },
+  {
+    "id": "net-fork",
+    "op": "projection.fork",
+    "args": {
+      "snapshot": "birth-image",
+      "branch": "net",
+      "version": "net-v2"
+    }
+  },
+  {
+    "id": "begin-post",
+    "op": "outbox.begin",
+    "args": {
+      "source": "bills",
+      "tx": "post",
+      "base": 1,
+      "expected": 2
+    }
+  },
+  {
+    "id": "part-post-2",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "bills",
+      "tx": "post",
+      "ordinal": 2,
+      "table": "orders",
+      "key": "ord",
+      "before": {
+        "account": "ac",
+        "currency": "EUR",
+        "state": "open"
+      },
+      "after": {
+        "account": "ac",
+        "currency": "EUR",
+        "state": "posted"
+      }
+    }
+  },
+  {
+    "id": "part-post-1",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "bills",
+      "tx": "post",
+      "ordinal": 1,
+      "table": "accounts",
+      "key": "ac",
+      "before": {
+        "region": "north"
+      },
+      "after": {
+        "region": "west"
+      }
+    }
+  },
+  {
+    "id": "commit-post",
+    "op": "outbox.commit",
+    "args": {
+      "source": "bills",
+      "tx": "post"
+    }
+  }
+]
