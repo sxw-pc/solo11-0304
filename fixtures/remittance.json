@@ -1,0 +1,532 @@
+[
+  {
+    "id": "cli-1",
+    "op": "outbox.open",
+    "args": {
+      "source": "merchant"
+    }
+  },
+  {
+    "id": "cli-2",
+    "op": "outbox.begin",
+    "args": {
+      "source": "merchant",
+      "tx": "initial",
+      "base": 0,
+      "expected": 19
+    }
+  },
+  {
+    "id": "cli-3",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "merchant",
+      "tx": "initial",
+      "ordinal": 1,
+      "table": "accounts",
+      "key": "payer",
+      "before": null,
+      "after": {
+        "region": "north"
+      }
+    }
+  },
+  {
+    "id": "cli-4",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "merchant",
+      "tx": "initial",
+      "ordinal": 2,
+      "table": "orders",
+      "key": "a",
+      "before": null,
+      "after": {
+        "account": "payer",
+        "currency": "USD",
+        "state": "posted"
+      }
+    }
+  },
+  {
+    "id": "cli-5",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "merchant",
+      "tx": "initial",
+      "ordinal": 3,
+      "table": "lines",
+      "key": "line-a",
+      "before": null,
+      "after": {
+        "order": "a",
+        "quantity": 1,
+        "unit_cents": 20,
+        "discount_cents": 0
+      }
+    }
+  },
+  {
+    "id": "cli-6",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "merchant",
+      "tx": "initial",
+      "ordinal": 4,
+      "table": "orders",
+      "key": "b",
+      "before": null,
+      "after": {
+        "account": "payer",
+        "currency": "USD",
+        "state": "posted"
+      }
+    }
+  },
+  {
+    "id": "cli-7",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "merchant",
+      "tx": "initial",
+      "ordinal": 5,
+      "table": "lines",
+      "key": "line-b",
+      "before": null,
+      "after": {
+        "order": "b",
+        "quantity": 1,
+        "unit_cents": 30,
+        "discount_cents": 0
+      }
+    }
+  },
+  {
+    "id": "cli-8",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "merchant",
+      "tx": "initial",
+      "ordinal": 6,
+      "table": "orders",
+      "key": "c",
+      "before": null,
+      "after": {
+        "account": "payer",
+        "currency": "USD",
+        "state": "posted"
+      }
+    }
+  },
+  {
+    "id": "cli-9",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "merchant",
+      "tx": "initial",
+      "ordinal": 7,
+      "table": "lines",
+      "key": "line-c",
+      "before": null,
+      "after": {
+        "order": "c",
+        "quantity": 1,
+        "unit_cents": 50,
+        "discount_cents": 0
+      }
+    }
+  },
+  {
+    "id": "cli-10",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "merchant",
+      "tx": "initial",
+      "ordinal": 8,
+      "table": "orders",
+      "key": "s1",
+      "before": null,
+      "after": {
+        "account": "payer",
+        "currency": "USD",
+        "state": "posted"
+      }
+    }
+  },
+  {
+    "id": "cli-11",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "merchant",
+      "tx": "initial",
+      "ordinal": 9,
+      "table": "lines",
+      "key": "line-s1",
+      "before": null,
+      "after": {
+        "order": "s1",
+        "quantity": 1,
+        "unit_cents": 10,
+        "discount_cents": 0
+      }
+    }
+  },
+  {
+    "id": "cli-12",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "merchant",
+      "tx": "initial",
+      "ordinal": 10,
+      "table": "orders",
+      "key": "s2",
+      "before": null,
+      "after": {
+        "account": "payer",
+        "currency": "USD",
+        "state": "posted"
+      }
+    }
+  },
+  {
+    "id": "cli-13",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "merchant",
+      "tx": "initial",
+      "ordinal": 11,
+      "table": "lines",
+      "key": "line-s2",
+      "before": null,
+      "after": {
+        "order": "s2",
+        "quantity": 1,
+        "unit_cents": 10,
+        "discount_cents": 0
+      }
+    }
+  },
+  {
+    "id": "cli-14",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "merchant",
+      "tx": "initial",
+      "ordinal": 12,
+      "table": "orders",
+      "key": "s3",
+      "before": null,
+      "after": {
+        "account": "payer",
+        "currency": "USD",
+        "state": "posted"
+      }
+    }
+  },
+  {
+    "id": "cli-15",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "merchant",
+      "tx": "initial",
+      "ordinal": 13,
+      "table": "lines",
+      "key": "line-s3",
+      "before": null,
+      "after": {
+        "order": "s3",
+        "quantity": 1,
+        "unit_cents": 20,
+        "discount_cents": 0
+      }
+    }
+  },
+  {
+    "id": "cli-16",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "merchant",
+      "tx": "initial",
+      "ordinal": 14,
+      "table": "orders",
+      "key": "s4",
+      "before": null,
+      "after": {
+        "account": "payer",
+        "currency": "USD",
+        "state": "posted"
+      }
+    }
+  },
+  {
+    "id": "cli-17",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "merchant",
+      "tx": "initial",
+      "ordinal": 15,
+      "table": "lines",
+      "key": "line-s4",
+      "before": null,
+      "after": {
+        "order": "s4",
+        "quantity": 1,
+        "unit_cents": 20,
+        "discount_cents": 0
+      }
+    }
+  },
+  {
+    "id": "cli-18",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "merchant",
+      "tx": "initial",
+      "ordinal": 16,
+      "table": "orders",
+      "key": "s5",
+      "before": null,
+      "after": {
+        "account": "payer",
+        "currency": "USD",
+        "state": "posted"
+      }
+    }
+  },
+  {
+    "id": "cli-19",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "merchant",
+      "tx": "initial",
+      "ordinal": 17,
+      "table": "lines",
+      "key": "line-s5",
+      "before": null,
+      "after": {
+        "order": "s5",
+        "quantity": 1,
+        "unit_cents": 30,
+        "discount_cents": 0
+      }
+    }
+  },
+  {
+    "id": "cli-20",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "merchant",
+      "tx": "initial",
+      "ordinal": 18,
+      "table": "orders",
+      "key": "s6",
+      "before": null,
+      "after": {
+        "account": "payer",
+        "currency": "USD",
+        "state": "posted"
+      }
+    }
+  },
+  {
+    "id": "cli-21",
+    "op": "outbox.fragment",
+    "args": {
+      "source": "merchant",
+      "tx": "initial",
+      "ordinal": 19,
+      "table": "lines",
+      "key": "line-s6",
+      "before": null,
+      "after": {
+        "order": "s6",
+        "quantity": 1,
+        "unit_cents": 30,
+        "discount_cents": 0
+      }
+    }
+  },
+  {
+    "id": "cli-22",
+    "op": "outbox.commit",
+    "args": {
+      "source": "merchant",
+      "tx": "initial"
+    }
+  },
+  {
+    "id": "cli-23",
+    "op": "projection.open",
+    "args": {
+      "source": "merchant",
+      "branch": "ledger",
+      "version": "net-v2"
+    }
+  },
+  {
+    "id": "cli-24",
+    "op": "projection.advance",
+    "args": {
+      "branch": "ledger",
+      "epoch": 1,
+      "through": 1
+    }
+  },
+  {
+    "id": "cli-25",
+    "op": "handoff.verify",
+    "args": {
+      "branch": "ledger",
+      "proof": "p1"
+    }
+  },
+  {
+    "id": "cli-26",
+    "op": "remittance.accept-terms",
+    "args": {
+      "terms": "terms-g",
+      "payer": "payer",
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "cli-27",
+    "op": "remittance.issue-batch",
+    "args": {
+      "collection": "release1",
+      "branch": "ledger",
+      "proof": "p1",
+      "orders": [
+        "a",
+        "b",
+        "c"
+      ],
+      "mode": "group-release",
+      "terms": "terms-g"
+    }
+  },
+  {
+    "id": "cli-28",
+    "op": "remittance.receive",
+    "args": {
+      "credit": "gr-w1",
+      "collection": "release1#1",
+      "payer": "payer",
+      "currency": "USD",
+      "cents": 50
+    }
+  },
+  {
+    "id": "cli-29",
+    "op": "remittance.receive",
+    "args": {
+      "credit": "gr-w2",
+      "collection": "release1#1",
+      "payer": "payer",
+      "currency": "USD",
+      "cents": 50
+    }
+  },
+  {
+    "id": "cli-30",
+    "op": "remittance.plan",
+    "args": {
+      "branch": "ledger",
+      "proof": "p1",
+      "orders": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "mode": "immediate"
+    }
+  },
+  {
+    "id": "cli-31",
+    "op": "remittance.issue-batch",
+    "args": {
+      "collection": "six",
+      "branch": "ledger",
+      "proof": "p1",
+      "orders": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "mode": "immediate",
+      "terms": null
+    }
+  },
+  {
+    "id": "cli-32",
+    "op": "remittance.receive",
+    "args": {
+      "credit": "six-w-s1",
+      "collection": "six#1",
+      "payer": "payer",
+      "currency": "USD",
+      "cents": 10
+    }
+  },
+  {
+    "id": "cli-33",
+    "op": "remittance.receive",
+    "args": {
+      "credit": "six-w-s6",
+      "collection": "six#1",
+      "payer": "payer",
+      "currency": "USD",
+      "cents": 30
+    }
+  },
+  {
+    "id": "cli-34",
+    "op": "remittance.receive",
+    "args": {
+      "credit": "six-w-s2",
+      "collection": "six#2",
+      "payer": "payer",
+      "currency": "USD",
+      "cents": 10
+    }
+  },
+  {
+    "id": "cli-35",
+    "op": "remittance.receive",
+    "args": {
+      "credit": "six-w-s4",
+      "collection": "six#2",
+      "payer": "payer",
+      "currency": "USD",
+      "cents": 20
+    }
+  },
+  {
+    "id": "cli-36",
+    "op": "remittance.receive",
+    "args": {
+      "credit": "six-w-s3",
+      "collection": "six#3",
+      "payer": "payer",
+      "currency": "USD",
+      "cents": 20
+    }
+  },
+  {
+    "id": "cli-37",
+    "op": "remittance.receive",
+    "args": {
+      "credit": "six-w-s5",
+      "collection": "six#3",
+      "payer": "payer",
+      "currency": "USD",
+      "cents": 30
+    }
+  }
+]
