@@ -4,10 +4,10 @@ import json
 from pathlib import Path
 import sys
 
-from . import outbox, projection, handoff
+from . import outbox, projection, handoff, disclosure
 from .store import Desk, Rejected
 
-MODULES = (outbox, projection, handoff)
+MODULES = (outbox, projection, handoff, disclosure)
 
 
 def load(path):

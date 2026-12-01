@@ -1,0 +1,733 @@
+[
+ {
+  "id": "source-open",
+  "op": "outbox.open",
+  "args": {
+   "source": "bills"
+  }
+ },
+ {
+  "id": "seed-begin",
+  "op": "outbox.begin",
+  "args": {
+   "source": "bills",
+   "tx": "seed",
+   "base": 0,
+   "expected": 12
+  }
+ },
+ {
+  "id": "seed-account-A",
+  "op": "outbox.fragment",
+  "args": {
+   "source": "bills",
+   "tx": "seed",
+   "ordinal": 1,
+   "table": "accounts",
+   "key": "acc-A",
+   "before": null,
+   "after": {
+    "region": "A"
+   }
+  }
+ },
+ {
+  "id": "seed-account-B",
+  "op": "outbox.fragment",
+  "args": {
+   "source": "bills",
+   "tx": "seed",
+   "ordinal": 2,
+   "table": "accounts",
+   "key": "acc-B",
+   "before": null,
+   "after": {
+    "region": "B"
+   }
+  }
+ },
+ {
+  "id": "seed-account-C",
+  "op": "outbox.fragment",
+  "args": {
+   "source": "bills",
+   "tx": "seed",
+   "ordinal": 3,
+   "table": "accounts",
+   "key": "acc-C",
+   "before": null,
+   "after": {
+    "region": "C"
+   }
+  }
+ },
+ {
+  "id": "seed-account-D",
+  "op": "outbox.fragment",
+  "args": {
+   "source": "bills",
+   "tx": "seed",
+   "ordinal": 4,
+   "table": "accounts",
+   "key": "acc-D",
+   "before": null,
+   "after": {
+    "region": "D"
+   }
+  }
+ },
+ {
+  "id": "seed-order-A",
+  "op": "outbox.fragment",
+  "args": {
+   "source": "bills",
+   "tx": "seed",
+   "ordinal": 5,
+   "table": "orders",
+   "key": "ord-A",
+   "before": null,
+   "after": {
+    "account": "acc-A",
+    "currency": "USD",
+    "state": "open"
+   }
+  }
+ },
+ {
+  "id": "seed-order-B",
+  "op": "outbox.fragment",
+  "args": {
+   "source": "bills",
+   "tx": "seed",
+   "ordinal": 6,
+   "table": "orders",
+   "key": "ord-B",
+   "before": null,
+   "after": {
+    "account": "acc-B",
+    "currency": "USD",
+    "state": "open"
+   }
+  }
+ },
+ {
+  "id": "seed-order-C",
+  "op": "outbox.fragment",
+  "args": {
+   "source": "bills",
+   "tx": "seed",
+   "ordinal": 7,
+   "table": "orders",
+   "key": "ord-C",
+   "before": null,
+   "after": {
+    "account": "acc-C",
+    "currency": "USD",
+    "state": "open"
+   }
+  }
+ },
+ {
+  "id": "seed-order-D",
+  "op": "outbox.fragment",
+  "args": {
+   "source": "bills",
+   "tx": "seed",
+   "ordinal": 8,
+   "table": "orders",
+   "key": "ord-D",
+   "before": null,
+   "after": {
+    "account": "acc-D",
+    "currency": "USD",
+    "state": "open"
+   }
+  }
+ },
+ {
+  "id": "seed-line-A",
+  "op": "outbox.fragment",
+  "args": {
+   "source": "bills",
+   "tx": "seed",
+   "ordinal": 9,
+   "table": "lines",
+   "key": "ln-A",
+   "before": null,
+   "after": {
+    "order": "ord-A",
+    "quantity": 1,
+    "unit_cents": 10000,
+    "discount_cents": 0
+   }
+  }
+ },
+ {
+  "id": "seed-line-B",
+  "op": "outbox.fragment",
+  "args": {
+   "source": "bills",
+   "tx": "seed",
+   "ordinal": 10,
+   "table": "lines",
+   "key": "ln-B",
+   "before": null,
+   "after": {
+    "order": "ord-B",
+    "quantity": 1,
+    "unit_cents": 20000,
+    "discount_cents": 0
+   }
+  }
+ },
+ {
+  "id": "seed-line-C",
+  "op": "outbox.fragment",
+  "args": {
+   "source": "bills",
+   "tx": "seed",
+   "ordinal": 11,
+   "table": "lines",
+   "key": "ln-C",
+   "before": null,
+   "after": {
+    "order": "ord-C",
+    "quantity": 1,
+    "unit_cents": 30000,
+    "discount_cents": 0
+   }
+  }
+ },
+ {
+  "id": "seed-line-D",
+  "op": "outbox.fragment",
+  "args": {
+   "source": "bills",
+   "tx": "seed",
+   "ordinal": 12,
+   "table": "lines",
+   "key": "ln-D",
+   "before": null,
+   "after": {
+    "order": "ord-D",
+    "quantity": 1,
+    "unit_cents": 40000,
+    "discount_cents": 0
+   }
+  }
+ },
+ {
+  "id": "seed-commit",
+  "op": "outbox.commit",
+  "args": {
+   "source": "bills",
+   "tx": "seed"
+  }
+ },
+ {
+  "id": "ledger-open",
+  "op": "projection.open",
+  "args": {
+   "branch": "ledger",
+   "source": "bills",
+   "version": "gross-v1"
+  }
+ },
+ {
+  "id": "ledger-advance-r1",
+  "op": "projection.advance",
+  "args": {
+   "branch": "ledger",
+   "epoch": 1,
+   "through": 1
+  }
+ },
+ {
+  "id": "snap-r1-seal",
+  "op": "projection.seal",
+  "args": {
+   "branch": "ledger",
+   "epoch": 1,
+   "snapshot": "snap-r1"
+  }
+ },
+ {
+  "id": "proof-r1-verify",
+  "op": "handoff.verify",
+  "args": {
+   "proof": "proof-r1",
+   "branch": "ledger"
+  }
+ },
+ {
+  "id": "internal-subscribe",
+  "op": "handoff.subscribe",
+  "args": {
+   "subscriber": "internal-finance",
+   "branch": "ledger",
+   "proof": "proof-r1",
+   "supports": [
+    "gross-v1"
+   ],
+   "allow_rebase": false
+  }
+ },
+ {
+  "id": "internal-delivery-cmd",
+  "op": "handoff.deliver",
+  "args": {
+   "subscriber": "internal-finance",
+   "generation": 1,
+   "through": 1,
+   "proof": "proof-r1"
+  }
+ },
+ {
+  "id": "aud-public-open",
+  "op": "disclosure.audience",
+  "args": {
+   "audience": "aud-public"
+  }
+ },
+ {
+  "id": "pub-1-cmd",
+  "op": "disclosure.publish",
+  "args": {
+   "publication": "pub-1",
+   "audience": "aud-public",
+   "proof": "proof-r1",
+   "currency": "USD",
+   "now": 3,
+   "slices": [
+    {
+     "key": "ab",
+     "regions": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "key": "bc",
+     "regions": [
+      "B",
+      "C"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "pub-1-verify",
+  "op": "disclosure.verify",
+  "args": {
+   "publication": "pub-1"
+  }
+ },
+ {
+  "id": "plan-ac-before-grant",
+  "op": "disclosure.analyze",
+  "args": {
+   "publication": "plan-ac",
+   "audience": "aud-public",
+   "proof": "proof-r1",
+   "currency": "USD",
+   "now": 3,
+   "slices": [
+    {
+     "key": "ac",
+     "regions": [
+      "A",
+      "C"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "pub-ac-blocked-cmd",
+  "op": "disclosure.publish",
+  "args": {
+   "publication": "pub-ac-blocked",
+   "audience": "aud-public",
+   "proof": "proof-r1",
+   "currency": "USD",
+   "now": 3,
+   "slices": [
+    {
+     "key": "ac",
+     "regions": [
+      "A",
+      "C"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "aud-peer-open",
+  "op": "disclosure.audience",
+  "args": {
+   "audience": "aud-peer"
+  }
+ },
+ {
+  "id": "peer-triple-blocked",
+  "op": "disclosure.publish",
+  "args": {
+   "publication": "pub-peer-triple",
+   "audience": "aud-peer",
+   "proof": "proof-r1",
+   "currency": "USD",
+   "now": 3,
+   "slices": [
+    {
+     "key": "ab",
+     "regions": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "key": "bc",
+     "regions": [
+      "B",
+      "C"
+     ]
+    },
+    {
+     "key": "ac",
+     "regions": [
+      "A",
+      "C"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "grant-bad-authority",
+  "op": "disclosure.grant",
+  "args": {
+   "grant": "grant-forged",
+   "audience": "aud-public",
+   "proof": "proof-r1",
+   "authority": "delivery_owner",
+   "regions": [
+    "A"
+   ],
+   "expires": 10
+  }
+ },
+ {
+  "id": "grant-biz-cmd",
+  "op": "disclosure.grant",
+  "args": {
+   "grant": "grant-biz",
+   "audience": "aud-public",
+   "proof": "proof-r1",
+   "authority": "business_reviewer",
+   "regions": [
+    "A",
+    "B"
+   ],
+   "expires": 10
+  }
+ },
+ {
+  "id": "grant-data-cmd",
+  "op": "disclosure.grant",
+  "args": {
+   "grant": "grant-data",
+   "audience": "aud-public",
+   "proof": "proof-r1",
+   "authority": "data_owner",
+   "regions": [
+    "C"
+   ],
+   "expires": 10
+  }
+ },
+ {
+  "id": "plan-ac-after-grant",
+  "op": "disclosure.analyze",
+  "args": {
+   "publication": "plan-ac-ok",
+   "audience": "aud-public",
+   "proof": "proof-r1",
+   "currency": "USD",
+   "now": 3,
+   "slices": [
+    {
+     "key": "ac",
+     "regions": [
+      "A",
+      "C"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "pub-ac-cmd",
+  "op": "disclosure.publish",
+  "args": {
+   "publication": "pub-ac",
+   "audience": "aud-public",
+   "proof": "proof-r1",
+   "currency": "USD",
+   "now": 3,
+   "slices": [
+    {
+     "key": "ac",
+     "regions": [
+      "A",
+      "C"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "pub-ac-verify",
+  "op": "disclosure.verify",
+  "args": {
+   "publication": "pub-ac"
+  }
+ },
+ {
+  "id": "read-pub-1",
+  "op": "disclosure.read",
+  "args": {
+   "publication": "pub-1"
+  }
+ },
+ {
+  "id": "reverify-pub-1",
+  "op": "disclosure.verify",
+  "args": {
+   "publication": "pub-1"
+  }
+ },
+ {
+  "id": "peer-plan-after-grants",
+  "op": "disclosure.analyze",
+  "args": {
+   "publication": "plan-peer",
+   "audience": "aud-peer",
+   "proof": "proof-r1",
+   "currency": "USD",
+   "now": 3,
+   "slices": [
+    {
+     "key": "ab",
+     "regions": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "key": "bc",
+     "regions": [
+      "B",
+      "C"
+     ]
+    },
+    {
+     "key": "ac",
+     "regions": [
+      "A",
+      "C"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "fix-a-begin",
+  "op": "outbox.begin",
+  "args": {
+   "source": "bills",
+   "tx": "fix-a",
+   "base": 1,
+   "expected": 1
+  }
+ },
+ {
+  "id": "fix-a-fragment",
+  "op": "outbox.fragment",
+  "args": {
+   "source": "bills",
+   "tx": "fix-a",
+   "ordinal": 1,
+   "table": "lines",
+   "key": "ln-A",
+   "before": {
+    "order": "ord-A",
+    "quantity": 1,
+    "unit_cents": 10000,
+    "discount_cents": 0
+   },
+   "after": {
+    "order": "ord-A",
+    "quantity": 1,
+    "unit_cents": 12000,
+    "discount_cents": 0
+   }
+  }
+ },
+ {
+  "id": "fix-a-commit",
+  "op": "outbox.commit",
+  "args": {
+   "source": "bills",
+   "tx": "fix-a"
+  }
+ },
+ {
+  "id": "ledger-advance-r2",
+  "op": "projection.advance",
+  "args": {
+   "branch": "ledger",
+   "epoch": 1,
+   "through": 2
+  }
+ },
+ {
+  "id": "proof-r2-verify",
+  "op": "handoff.verify",
+  "args": {
+   "proof": "proof-r2",
+   "branch": "ledger"
+  }
+ },
+ {
+  "id": "plan-cross-cut",
+  "op": "disclosure.analyze",
+  "args": {
+   "publication": "plan-cross",
+   "audience": "aud-public",
+   "proof": "proof-r2",
+   "currency": "USD",
+   "now": 3,
+   "slices": [
+    {
+     "key": "bc2",
+     "regions": [
+      "B",
+      "C"
+     ]
+    },
+    {
+     "key": "ab2",
+     "regions": [
+      "A",
+      "B"
+     ]
+    }
+   ],
+   "references": [
+    {
+     "slice": "bc2",
+     "prior_fact": "pub-1.bc"
+    }
+   ]
+  }
+ },
+ {
+  "id": "pub-new-blocked-cmd",
+  "op": "disclosure.publish",
+  "args": {
+   "publication": "pub-new-blocked",
+   "audience": "aud-public",
+   "proof": "proof-r2",
+   "currency": "USD",
+   "now": 3,
+   "slices": [
+    {
+     "key": "bc2",
+     "regions": [
+      "B",
+      "C"
+     ]
+    },
+    {
+     "key": "ab2",
+     "regions": [
+      "A",
+      "B"
+     ]
+    }
+   ],
+   "references": [
+    {
+     "slice": "bc2",
+     "prior_fact": "pub-1.bc"
+    }
+   ]
+  }
+ },
+ {
+  "id": "rewind-with-subscriber",
+  "op": "projection.rewind",
+  "args": {
+   "branch": "ledger",
+   "epoch": 1,
+   "snapshot": "snap-r1"
+  }
+ },
+ {
+  "id": "resend-pub1-same-id",
+  "op": "disclosure.publish",
+  "args": {
+   "publication": "pub-1",
+   "audience": "aud-public",
+   "proof": "proof-r1",
+   "currency": "USD",
+   "now": 3,
+   "slices": [
+    {
+     "key": "ab",
+     "regions": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "key": "bc",
+     "regions": [
+      "B",
+      "C"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "final-read-pub1",
+  "op": "disclosure.read",
+  "args": {
+   "publication": "pub-1"
+  }
+ },
+ {
+  "id": "final-read-pubac",
+  "op": "disclosure.read",
+  "args": {
+   "publication": "pub-ac"
+  }
+ },
+ {
+  "id": "final-verify-pub1",
+  "op": "disclosure.verify",
+  "args": {
+   "publication": "pub-1"
+  }
+ },
+ {
+  "id": "final-verify-pubac",
+  "op": "disclosure.verify",
+  "args": {
+   "publication": "pub-ac"
+  }
+ }
+]
