@@ -2,7 +2,7 @@
 
 import json
 
-from . import handoff, packing, projection
+from . import handoff, packing, projection, quality
 from .store import keys, require, rows, token
 
 NAME = "dispatch"
@@ -25,6 +25,7 @@ def ship(db, args):
     image = json.loads(order_db["image"])
     line = image["lines"].get(line_id)
     require(line and image["orders"][line["order"]]["state"] == "posted", "line is not on a posted order")
+    quality.gate(db, carton_row)
     shipped = db.execute("SELECT COALESCE(SUM(quantity),0) FROM dispatches WHERE source=? AND line_id=?",
                          (order_db["source"], line_id)).fetchone()[0]
     count = carton_row["quantity"]

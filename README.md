@@ -34,3 +34,9 @@ python -B -m unittest discover -s tests -v
 `packing receive` 用 lot、sku 和 quantity 收取同种货物。`packing pack` 用 run、sku、inputs 与 outputs（容器编号到实际件数的映射）留下守恒封签。一个来料批可分次投入，改包必须开启整箱。封签记录每次投出数量及实物箱号，现场流程只保存总件数。已经用尽的批次、已经开启或出库的箱子不能再投入。
 
 `dispatch ship` 用 dispatch、carton、branch、proof、line 扣除整箱实物并实际记出库。需要当前 net-v2 对账和已过账订单行。同一源订单行上之前已出数量必须计入限制。两组都有 inspect，独立 audit 重放封签、来源和出库。
+
+## 质量停发与逐箱复核
+
+`quality open` 用 event 与 lot 为一个待查来料批（必须是已收料 lot）开立质量事件，货品由 lot 派生；改包不会另造待查批。`quality scan` 由扫描员按 `scan`、event、container、count 上报某只原实物箱在封签时留档的确切坏批件数；即使该箱后来已拆开（available 为 0 或已改包/出库），证据仍绑定原箱号。扫描计数不得超过箱内件数，并且把该等式加入整条封签链的守恒网络后必须仍存在整数实物分配；互相矛盾的扫描拒绝且不写入，已认定的旧扫描继续有效。
+
+质量负责人（authority 必须为 `quality_owner`）有两条签发路线：`quality stop` 签发全线停发令，从待查 lot 经封签图可追到的所有箱子在 `quality lift` 解除前一律不得出库，已有证据证明零坏批也不例外；`quality review` 批准逐箱复核权后，`dispatch ship` 对每只箱求解满足历次进出数量与全部有效扫描的分配，只有在所有相容分配中坏批件数最大值为 0 的箱子才放行，存在任何含坏批的相容分配即拒绝。`quality verdict` 只读返回 reachable、line_stop、review、max_bad 与 release 判定。放行按新箱实际能包含的货物每次重判，不复制旧箱安全标签；合并 V+Z 封出的新箱按链上守恒重新证明。质量门在订单净账与已过账行检查之后、订单剩余件数限制之前执行；已按复核实际出库的单据只追加、不改写，重开 SQLite 后仍按原出库号读出原数量。`quality inspect` 查看事件、签发令与扫描；质量命令也以 `packing.quality-open`、`packing.quality-stop`、`packing.quality-lift`、`packing.quality-review`、`packing.scan` 别名登记在封签账下。`tests/test_quality_hold.py` 用两条签发路线、连续改包/补扫/矛盾拒绝、订单扩容与重开库复验上述规则，并调用独立 audit。

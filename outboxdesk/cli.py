@@ -4,10 +4,20 @@ import json
 from pathlib import Path
 import sys
 
-from . import outbox, projection, handoff, packing, dispatch
+from . import outbox, projection, handoff, packing, dispatch, quality
 from .store import Desk, Rejected
 
-MODULES = (outbox, projection, handoff, packing, dispatch)
+# Quality directives are part of the sealed-carton ledger; expose the same
+# handlers under the packing subsystem for callers that address the seal book.
+packing.COMMANDS.update({
+    "quality-open": quality.open_event,
+    "quality-stop": quality.stop_order,
+    "quality-lift": quality.lift_stop,
+    "quality-review": quality.grant_review,
+    "scan": quality.scan,
+})
+
+MODULES = (outbox, projection, handoff, packing, dispatch, quality)
 
 
 def load(path):
