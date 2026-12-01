@@ -49,6 +49,15 @@ def rows(db, sql, args=()):
     return [dict(row) for row in db.execute(sql, args)]
 
 
+def prepare_command(command):
+    """Validate a command and derive its stable raw form and checksum."""
+    keys(command, ("id", "op", "args"))
+    identity = token(command["id"])
+    token(command["op"])
+    require(isinstance(command["args"], dict), "expected command arguments")
+    return identity, encode(command), digest(command), command
+
+
 class Desk:
     def __init__(self, path, modules):
         self.path = Path(path)
@@ -72,30 +81,37 @@ class Desk:
         return db
 
     def submit(self, command):
-        keys(command, ("id", "op", "args"))
-        identity = token(command["id"])
-        operation = token(command["op"])
-        require(isinstance(command["args"], dict), "expected command arguments")
-        raw = encode(command)
-        checksum = digest(command)
+        identity, raw, checksum, command = self.prepare(command)
         with closing(self.connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
-            prior = db.execute("SELECT raw, outcome FROM receipts WHERE id=?", (identity,)).fetchone()
-            if prior:
-                require(raw == prior["raw"], "command ID already bound to different input")
-                return json.loads(prior["outcome"])
-            db.execute("SAVEPOINT business")
-            try:
-                handler = self.handlers.get(operation)
-                require(handler is not None, "unknown operation")
-                result = handler(db, command["args"])
-                outcome = {"status": "accepted", "result": result}
-            except Rejected as exc:
-                db.execute("ROLLBACK TO business")
-                outcome = {"status": "rejected", "reason": str(exc)}
-            db.execute("RELEASE business")
-            db.execute("INSERT INTO receipts(id,raw,checksum,outcome) VALUES (?,?,?,?)",
-                       (identity, raw, checksum, encode(outcome)))
+            return self.apply_command(db, identity, raw, checksum, command)
+
+    def prepare(self, command):
+        """Validate a command and derive its stable raw form and checksum."""
+        return prepare_command(command)
+
+    def apply_command(self, db, identity, raw, checksum, command):
+        """Apply one command on an already-open transaction.
+
+        Sharing one connection lets callers wrap applications in SAVEPOINTs
+        for rollback-based replay exploration.
+        """
+        prior = db.execute("SELECT raw, outcome FROM receipts WHERE id=?", (identity,)).fetchone()
+        if prior:
+            require(raw == prior["raw"], "command ID already bound to different input")
+            return json.loads(prior["outcome"])
+        db.execute("SAVEPOINT business")
+        try:
+            handler = self.handlers.get(command["op"])
+            require(handler is not None, "unknown operation")
+            result = handler(db, command["args"])
+            outcome = {"status": "accepted", "result": result}
+        except Rejected as exc:
+            db.execute("ROLLBACK TO business")
+            outcome = {"status": "rejected", "reason": str(exc)}
+        db.execute("RELEASE business")
+        db.execute("INSERT INTO receipts(id,raw,checksum,outcome) VALUES (?,?,?,?)",
+                   (identity, raw, checksum, encode(outcome)))
         return outcome
 
     def inspect(self, subsystem):
